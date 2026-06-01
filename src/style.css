@@ -1,0 +1,243 @@
+/* Styling inspired by Al-Bunyan - Circle 19 */
+
+:root {
+    --md-primary: #0056b3;
+    --md-primary-hover: #004494;
+    --md-on-primary: #ffffff;
+    --md-surface: #f8faff;
+    --md-on-surface: #1a1c1e;
+    --radius-xl: 28px;
+    --radius-lg: 16px;
+    
+    /* Document Physical Scaling */
+    --a4-width: 210mm;
+    --a4-height: 297mm;
+}
+
+body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+.font-body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+.font-handwriting {
+    font-family: 'Aref Ruqaa', 'Reem Kufi', cursive;
+}
+
+/* Scrollbar Optimization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 86, 179, 0.15);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 86, 179, 0.3);
+}
+
+/* Form preview lines and absolute value positioning */
+.field-line {
+    display: inline-flex;
+    position: relative;
+    border-bottom: 1.5px dotted #000000;
+    min-height: 22px;
+    margin-right: 4px;
+    margin-left: 4px;
+    vertical-align: bottom;
+}
+
+.field-value {
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Handwritten vs Typed style adaptations */
+.ink-handwritten .field-value,
+.ink-handwritten .field-value-block {
+    color: #1e40af !important; /* Rich blue ink pen */
+    font-family: 'Aref Ruqaa', 'Reem Kufi', cursive;
+    font-weight: 700;
+    font-size: 1.15rem;
+    transform: rotate(-0.5deg);
+    letter-spacing: -0.2px;
+}
+
+.ink-typed .field-value,
+.ink-typed .field-value-block {
+    color: #111827 !important; /* Dark Charcoal print */
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: normal;
+    transform: none;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bounce-in {
+    animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.app-logo {
+    animation: logoFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.app-logo:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* Input Fields styling matching reference */
+input, select, textarea {
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.08) !important;
+}
+
+/* Live A4 Document Container */
+#a4Page {
+    width: var(--a4-width);
+    height: var(--a4-height);
+    min-width: var(--a4-width);
+    min-height: var(--a4-height);
+    max-width: var(--a4-width);
+    max-height: var(--a4-height);
+    box-sizing: border-box;
+    position: relative;
+    background-color: #ffffff;
+    page-break-after: avoid;
+    page-break-before: avoid;
+    overflow: hidden;
+}
+
+/* Transition effects for style changes */
+.field-value {
+    transition: color 0.3s ease, font-family 0.3s ease;
+}
+
+/* Active tab styles for mobile */
+.tab-active {
+    background-color: #0056b3 !important;
+    color: #ffffff !important;
+}
+
+/* Scale A4 Page on Smaller screens */
+@media (max-width: 1400px) and (min-width: 1024px) {
+    #previewContainer {
+        padding: 2rem 1rem !important;
+    }
+    #a4Page {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: -15%; /* offsets whitespace from scale */
+    }
+}
+
+@media (max-width: 1200px) and (min-width: 1024px) {
+    #a4Page {
+        transform: scale(0.75);
+        transform-origin: top center;
+        margin-bottom: -25%;
+    }
+}
+
+/* PRINT MEDIA STYLES - Crucial for exact PDF printing */
+@media print {
+    /* Hide everything except the A4 Page */
+    body, html {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+    }
+
+    /* Hide UI parts */
+    aside, header, #sidebarContainer, .lg\:hidden, #toastNotification, .fixed {
+        display: none !important;
+    }
+
+    #previewContainer {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+
+    #a4Page {
+        transform: none !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Double border adjustments for clean printing */
+    .absolute.inset-4 {
+        border-width: 3px !important;
+        border-color: #000000 !important;
+    }
+    .absolute.inset-5 {
+        border-width: 1px !important;
+        border-color: #000000 !important;
+    }
+
+    /* Page size declaration */
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+}

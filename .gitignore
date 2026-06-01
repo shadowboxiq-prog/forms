@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+analyze_pixels.js
+check_text_pixels.js
+process_*.js

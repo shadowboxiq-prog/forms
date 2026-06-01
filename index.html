@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <title>تعبئة وتصدير النماذج - البنيان المرصوص</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Google Fonts for premium Arabic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style CSS -->
+    <link href="./src/style.css" rel="stylesheet"/>
+</head>
+<body class="bg-[#f8faff] text-[#1a1c1e] min-h-screen flex flex-col lg:flex-row antialiased font-body overflow-x-hidden">
+
+    <!-- Premium Background Gradient Backdrop -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-[#f8faff] via-[#eef2f8] to-[#e4e9f2] pointer-events-none">
+        <div class="absolute top-0 right-0 w-full h-full opacity-20" style="background-image: radial-gradient(circle at 80% 20%, #0056b3 0%, transparent 40%);"></div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <header class="lg:hidden flex items-center justify-between px-5 py-4 bg-white/80 backdrop-blur-xl border-b border-blue-50/50 sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 flex items-center justify-center bg-blue-50 text-[#0056b3] rounded-xl">
+                <span class="material-symbols-outlined font-bold">description</span>
+            </div>
+            <div>
+                <h1 id="pageHeaderTitle" class="text-md font-black text-[#0056b3] leading-none">تعبئة نموذج (1)</h1>
+                <p class="text-[9px] font-bold text-blue-900/40 uppercase mt-1">البنيان المرصوص - الدائرة 118</p>
+            </div>
+        </div>
+        <!-- Mobile Tab Toggles -->
+        <div class="flex bg-blue-50/50 p-1 rounded-xl border border-blue-100/30">
+            <button type="button" id="tabEdit" class="px-3 py-1.5 text-xs font-black rounded-lg bg-[#0056b3] text-white transition-all">تعديل</button>
+            <button type="button" id="tabPreview" class="px-3 py-1.5 text-xs font-black rounded-lg text-[#0056b3] transition-all">معاينة</button>
+        </div>
+    </header>
+
+    <!-- LEFT SIDEBAR: Form Editor -->
+    <aside id="sidebarContainer" class="w-full lg:w-[460px] xl:w-[500px] flex-shrink-0 bg-white border-l border-blue-50/50 flex flex-col shadow-[0_24px_48px_-12px_rgba(0,86,179,0.08)] max-h-screen lg:sticky lg:top-0 z-30">
+        
+        <!-- Sidebar Brand Header -->
+        <div class="p-6 border-b border-blue-50/50 flex items-center justify-between bg-gradient-to-l from-white to-blue-50/10">
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-blue-500/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <img src="./assets/logo.png" alt="Logo" class="w-12 h-12 object-contain app-logo relative z-10 drop-shadow-md">
+                </div>
+                <div>
+                    <h2 class="text-lg font-black text-[#0056b3] tracking-tight">منضد الاستمارات الرقمي</h2>
+                    <p id="sidebarSubtitle" class="text-[10px] font-bold text-[#44474e] opacity-70">البنيان المرصوص - نموذج رقم (1)</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- Status Badge -->
+                <div class="flex items-center gap-1.5 bg-green-50 px-2.5 py-1 rounded-full border border-green-100/50">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse"></span>
+                    <span class="text-[9px] font-black text-green-700">متصل بالمعاينة</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Form Inputs (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            
+            <!-- Quick Options Card -->
+            <div class="bg-blue-50/40 border border-blue-100/30 rounded-[20px] p-4 space-y-3">
+                <h3 class="text-xs font-black text-[#0056b3] flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">tune</span>خيارات التحكم السريعة
+                </h3>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" id="btnLoadSample" class="bg-white hover:bg-blue-50/50 border border-blue-100 text-[#0056b3] font-bold text-xs py-2.5 px-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-sm">history_edu</span>تعبئة نموذج افتراضي
+                    </button>
+                    <button type="button" id="btnResetForm" class="bg-white hover:bg-red-50 border border-red-100 text-red-600 font-bold text-xs py-2.5 px-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-sm">delete_sweep</span>مسح الحقول
+                    </button>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-blue-100/20">
+                    <span class="text-xs font-bold text-gray-600">نمط الكتابة بالنموذج:</span>
+                    <div class="flex bg-white border border-blue-100/50 p-0.5 rounded-lg text-xs font-bold">
+                        <button type="button" id="btnInkHandwritten" class="px-3 py-1 rounded bg-blue-50 text-[#0056b3] font-black">قلم جاف أزرق</button>
+                        <button type="button" id="btnInkTyped" class="px-3 py-1 rounded text-gray-500 font-bold">طباعة حاسوب</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Switcher Card -->
+            <div class="bg-gradient-to-l from-blue-50/60 to-white border border-blue-100/40 rounded-[20px] p-4 space-y-2">
+                <label for="templateSelector" class="text-xs font-black text-[#0056b3] flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">description</span>اختر النموذج النشط:
+                </label>
+                <select id="templateSelector" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    <option value="form1">النموذج رقم (1) - استمارة بيانات</option>
+                    <option value="letter">نموذج كتاب رسمي ومخاطبات</option>
+                </select>
+            </div>
+
+            <!-- Form: Main Inputs Grouped -->
+            <form id="docForm" class="space-y-6">
+                <!-- Form 1 Inputs Container -->
+                <div id="form1-inputs" class="space-y-6">
+                    <!-- Section 0: Header Info -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                        <span class="material-symbols-outlined text-[#0056b3] text-lg">settings_applications</span>
+                        <h4 class="text-sm font-black text-[#0056b3]">بيانات الاستمارة والمنضد</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">رقم النموذج</label>
+                            <input type="text" name="form_id" value="1" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">رقم الدائرة</label>
+                            <input type="text" name="circle_no" value="118" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1 col-span-2">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">اسم الدائرة (الحي)</label>
+                            <input type="text" name="circle_name" value="حي البنوك" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">المحافظة</label>
+                            <input type="text" name="governorate" value="بغداد" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">اسم منضد الاستمارة</label>
+                            <input type="text" name="compiler_name" value="أمان علي" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">موبايل المنضد</label>
+                            <input type="text" name="compiler_mobile" value="07725927522" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">تاريخ الطلب</label>
+                            <input type="text" name="request_date" placeholder="مثال: 1 / 1 / 2026" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">رقم الطلب</label>
+                        <input type="text" name="request_no" placeholder="أدخل رقم الطلب..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+                </div>
+
+                <!-- Section 1: Applicant Information -->
+                <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                        <span class="material-symbols-outlined text-[#0056b3] text-lg">person</span>
+                        <h4 class="text-sm font-black text-[#0056b3]">أولاً: معلومات صاحب الطلب</h4>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">الاسم الرباعي واللقب</label>
+                        <input type="text" name="applicant_name" placeholder="الاسم الكامل لصاحب الطلب..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-3 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all" required>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">اسم الزوجة الكامل</label>
+                        <input type="text" name="wife_name" placeholder="اسم الزوجة بالكامل..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-3 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">اسم الام الكامل</label>
+                        <input type="text" name="mother_name" placeholder="اسم الام بالكامل..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-3 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">رقم الباركود</label>
+                            <input type="text" name="barcode_no" placeholder="مثال: 24350" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">نوع الطلب</label>
+                            <input type="text" name="request_type" placeholder="مثال: هبة ( جديدة )" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">عنوان السكن</label>
+                        <input type="text" name="address" placeholder="المحافظة - القضاء - الناحية - زقاق..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-3 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">أقرب نقطة دالة</label>
+                            <input type="text" name="nearest_landmark" placeholder="مثال: مدرسة، جامع..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">رقم موبايل مقدم الطلب</label>
+                            <input type="text" name="applicant_mobile" placeholder="مثال: 0770..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">توقيع مقدم الطلب (توقيع كتابي للمعاينة)</label>
+                        <input type="text" name="applicant_signature" placeholder="اسم مقدم الطلب للتوقيع..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+                </div>
+
+                <!-- Section 2: Audit and Inspection Committee -->
+                <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                        <span class="material-symbols-outlined text-[#0056b3] text-lg">verified_user</span>
+                        <h4 class="text-sm font-black text-[#0056b3]">ثانياً: لجنة التدقيق والكشف</h4>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">ذوي الشهداء</label>
+                            <select name="is_martyr" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="كلا">كلا</option>
+                                <option value="نعم">نعم</option>
+                                <option value="">فارغ</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">ذوي الجرحى</label>
+                            <select name="is_wounded" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="كلا">كلا</option>
+                                <option value="نعم">نعم</option>
+                                <option value="">فارغ</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">ذوي المعتقلين</label>
+                            <select name="is_detainee" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="كلا">كلا</option>
+                                <option value="نعم">نعم</option>
+                                <option value="">فارغ</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">من حفظة القرآن</label>
+                            <select name="is_quran" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="كلا">كلا</option>
+                                <option value="نعم">نعم</option>
+                                <option value="">فارغ</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">ملتزم بصلاة الجمعة</label>
+                            <select name="is_friday_prayer" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="">فارغ</option>
+                                <option value="نعم">نعم</option>
+                                <option value="كلا">كلا</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">خريج وعاطل عن العمل</label>
+                            <select name="is_unemployed" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="">فارغ</option>
+                                <option value="نعم">نعم</option>
+                                <option value="كلا">كلا</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">متفوق دراسياً</label>
+                            <select name="is_high_achiever" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="">فارغ</option>
+                                <option value="نعم">نعم</option>
+                                <option value="كلا">كلا</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-gray-700">يسكن في بيت ملك</label>
+                            <select name="owns_house" class="w-full bg-[#f8faff] text-xs font-bold border-0 rounded-xl py-2.5 px-3">
+                                <option value="كلا">كلا</option>
+                                <option value="نعم">نعم</option>
+                                <option value="">فارغ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">درجة القرابة من الشهيد</label>
+                            <input type="text" name="relationship_martyr" placeholder="مثال: ابن الشهيد..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">عدد الوصولات</label>
+                            <input type="text" name="receipts_count" placeholder="مثال: 16" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">تفاصيل أخرى استثنائية</label>
+                        <textarea name="other_details" rows="2" placeholder="اكتب تفاصيل أخرى هنا..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">المبلغ التخميني</label>
+                        <input type="text" name="estimated_amount" placeholder="مثال: 1,500,000 د.ع..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+                </div>
+
+                <!-- Section 3: Signatures & Dates -->
+                <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                        <span class="material-symbols-outlined text-[#0056b3] text-lg">border_color</span>
+                        <h4 class="text-sm font-black text-[#0056b3]">بيانات اللجنة والموقعين</h4>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">عضو اللجنة (الحليف)</label>
+                            <input type="text" name="member_ally" value="حكيم الشرشاب" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">عضو اللجنة (الاسم المساند)</label>
+                            <input type="text" name="member_support" value="احسان حسين زاير" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">عضو اللجنة (المسؤول الاداري)</label>
+                            <input type="text" name="member_admin" placeholder="المسؤول الاداري..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">رئيس اللجنة (مسؤول المحافظة)</label>
+                            <input type="text" name="chairman" placeholder="رئيس اللجنة..." class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-blue-900/60 mr-2">التاريخ أسفل التواقيع</label>
+                        <input type="text" name="committee_date" placeholder="مثال: / / 2026" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                    </div>
+                </div>
+            </div>
+
+                <!-- Official Letter Inputs Container -->
+                <div id="letter-inputs" class="space-y-6 hidden">
+                    <!-- Section 0: Letter Header & Dates -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-[#0056b3] text-lg">calendar_month</span>
+                            <h4 class="text-sm font-black text-[#0056b3]">تواريخ الكتاب الرسمي</h4>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">التاريخ الهجري</label>
+                                <input type="text" name="letter_hijri_date" value=" / / 1447" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">التاريخ الميلادي (الموافق)</label>
+                                <input type="text" name="letter_gregorian_date" value=" / / 2026" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 1: Letter Content Details -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-[#0056b3] text-lg">mail</span>
+                            <h4 class="text-sm font-black text-[#0056b3]">موضوع وتوجيه الكتاب</h4>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">إلى (الجهة المرسل إليها)</label>
+                            <input type="text" name="letter_recipient" value="وزارة المالية / دائرة الموازنة" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">م / (الموضوع)</label>
+                            <input type="text" name="letter_subject" value="طلب مناقلة مبالغ مالية" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Main Letter Text -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-[#0056b3] text-lg">subject</span>
+                            <h4 class="text-sm font-black text-[#0056b3]">مضمون ونص الكتاب الرسمي</h4>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">مضمون الكتاب</label>
+                            <textarea name="letter_body" rows="6" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all" placeholder="أدخل نص ومضمون الكتاب هنا..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: CC List (نسخة منه إلى) -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-[#0056b3] text-lg">copy_all</span>
+                            <h4 class="text-sm font-black text-[#0056b3]">جهات الاستنساخ والمرفقات</h4>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-blue-900/60 mr-2">نسخة منه إلى (كل جهة في سطر منفصل)</label>
+                            <textarea name="letter_cc" rows="3" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all" placeholder="مكتب معالي الوزير المحترم..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Signature Details -->
+                    <div class="bg-white p-5 rounded-[24px] border border-blue-50/50 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-[#0056b3] text-lg">signature</span>
+                            <h4 class="text-sm font-black text-[#0056b3]">معلومات الموقع والمصادقة</h4>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">لقب/صفة الموقع</label>
+                                <input type="text" name="letter_signer_title" value="المساند" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">اسم الموقع</label>
+                                <input type="text" name="letter_signer_name" value="احسان حسين زاير" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">الدائرة / الدائرة الانتخابية</label>
+                                <input type="text" name="letter_signer_dept" value="(دائرة الرصافة الثامنة عشر)" class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-blue-900/60 mr-2">تاريخ التوقيع</label>
+                                <input type="text" name="letter_signer_date" value="2026 / / " class="w-full bg-[#f8faff] text-[#1a1c1e] border-2 border-transparent rounded-[16px] py-2.5 px-3.5 focus:border-blue-200 focus:bg-white focus:ring-0 font-bold text-xs transition-all">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sidebar Export/Action Footer -->
+        <div class="p-6 border-t border-blue-50/50 bg-white">
+            <button id="btnPrintPDF" class="w-full bg-[#0056b3] text-white font-black py-4 rounded-[20px] shadow-xl shadow-blue-700/20 active:scale-95 transition-all flex items-center justify-center gap-3 text-lg group">
+                <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">picture_as_pdf</span>
+                <span>تصدير وطباعة ملف PDF</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- RIGHT CONTAINER: Live Document A4 Sheet Preview -->
+    <main id="previewContainer" class="flex-grow flex items-start justify-center p-4 lg:p-8 xl:p-12 overflow-y-auto bg-slate-200/40 relative hidden lg:flex">
+        
+        <!-- Live Preview Page -->
+        <div id="a4Page" class="bg-white shadow-[0_16px_36px_rgba(0,0,0,0.06)] border border-gray-300 relative print-document text-black">
+            
+            <!-- Double Border matching the image exactly -->
+            <div class="absolute inset-4 border-[3px] border-black pointer-events-none z-10"></div>
+            <div class="absolute inset-5 border border-black pointer-events-none z-10"></div>
+            
+            <!-- Document Inner Content -->
+            <div class="relative z-20 w-full h-full p-8 flex flex-col justify-start select-text">
+                
+                <!-- Form 1 Preview Container -->
+                <div id="pv-content-form1" class="flex flex-col justify-start h-full w-full">
+                    <!-- TOP HEADER SECTION -->
+                    <div class="relative pb-2 h-[90px]">
+                    
+                    <!-- Right Logo & Calligraphic Title (Positioned Absolutely on Right) -->
+                    <div class="absolute right-0 top-0 flex items-center gap-3">
+                        <img src="./assets/logo.png" alt="Emblem" class="w-14 h-14 object-contain">
+                        <img src="./assets/header_logo.png" alt="Calligraphy" class="h-[52px] object-contain" style="mix-blend-mode: multiply;">
+                    </div>
+
+                    <!-- Center and Left Fields (Aligned as a 2-column Grid) -->
+                    <div class="w-[72%] mr-[28%] grid grid-cols-2 gap-x-8 gap-y-2 text-xs font-bold pt-1">
+                        
+                        <!-- Row 1 Right: Empty spacer next to logo -->
+                        <div class="pb-0.5">&nbsp;</div>
+                        
+                        <!-- Row 1 Left: Form ID (نموذج رقم) -->
+                        <div class="text-left font-semibold text-gray-800 w-full whitespace-nowrap pb-0.5">
+                            نموذج رقم (<span id="pv-form_id">1</span>)
+                        </div>
+
+                        <!-- Row 2 Right: Governorate (المحافظة) -->
+                        <div class="flex items-center w-full">
+                            <span class="text-gray-700 whitespace-nowrap min-w-[110px] text-left inline-block">المحافظة:</span>
+                            <span class="field-line flex-grow">
+                                <span id="pv-governorate" class="field-value">بغداد</span>
+                            </span>
+                        </div>
+                        
+                        <!-- Row 2 Left: Circle details (الدائرة) -->
+                        <div class="flex items-center w-full">
+                            <span class="text-gray-700 whitespace-nowrap min-w-[55px] text-left inline-block">الدائرة:</span>
+                            <span class="text-gray-800 text-[11px] font-black whitespace-nowrap mr-1">(( <span id="pv-circle_no">118</span> ))</span>
+                            <span class="field-line flex-grow">
+                                <span id="pv-circle_name" class="field-value font-bold">حي البنوك</span>
+                            </span>
+                        </div>
+
+                        <!-- Row 3 Right: Compiler Name (اسم منضد الاستمارة) -->
+                        <div class="flex items-center w-full">
+                            <span class="text-gray-700 whitespace-nowrap min-w-[110px] text-left inline-block">اسم منضد الاستمارة:</span>
+                            <span class="field-line flex-grow">
+                                <span id="pv-compiler_name" class="field-value">أمان حسين</span>
+                            </span>
+                        </div>
+                        
+                        <!-- Row 3 Left: Compiler Mobile (الموبايل) -->
+                        <div class="flex items-center w-full">
+                            <span class="text-gray-700 whitespace-nowrap min-w-[55px] text-left inline-block">الموبايل:</span>
+                            <span class="field-line flex-grow">
+                                <span id="pv-compiler_mobile" class="field-value">07725927522</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REQUEST NUMBER & DATE BOX (Swapped: Request No on Right, Date on Left, divider removed) -->
+                <div class="mt-2 flex justify-center">
+                    <div class="border border-black w-full max-w-[550px] py-1.5 px-6 grid grid-cols-2 text-center text-xs font-black">
+                        <!-- Right Side in RTL: Request Number -->
+                        <div class="flex items-center justify-center gap-2">
+                            <span>رقم الطلب</span>
+                            <span class="field-line w-[140px]">
+                                <span id="pv-request_no" class="field-value"></span>
+                            </span>
+                        </div>
+                        <!-- Left Side in RTL: Request Date -->
+                        <div class="flex items-center justify-center gap-2">
+                            <span>تاريخ الطلب</span>
+                            <span class="field-line w-[140px]">
+                                <span id="pv-request_date" class="field-value">/ / 202</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thick Divider Line between Header and Body -->
+                <div class="border-b-2 border-black w-full my-2"></div>
+
+                    <!-- FIRST SECTION: APPLICANT INFO -->
+                    <div class="mt-3">
+                        <h3 class="text-xs font-black bg-gray-100/80 border-r-4 border-black py-1 px-3 mb-4">أولاً: معلومات صاحب الطلب</h3>
+                        
+                        <div class="space-y-4 text-xs font-bold leading-relaxed px-2">
+                            
+                            <!-- Row 1 -->
+                            <div class="flex items-center w-full">
+                                <span class="flex-shrink-0">(الاسم الرباعي واللقب):</span>
+                                <span class="field-line flex-grow min-w-[150px]">
+                                    <span id="pv-applicant_name" class="field-value"></span>
+                                </span>
+                                <span class="flex-shrink-0 mr-4">(اسم الزوجة الكامل):</span>
+                                <span class="field-line flex-grow min-w-[150px]">
+                                    <span id="pv-wife_name" class="field-value"></span>
+                                </span>
+                            </div>
+
+                            <!-- Row 2 -->
+                            <div class="flex items-center w-full">
+                                <span class="flex-shrink-0">اسم الام الكامل:</span>
+                                <span class="field-line flex-grow min-w-[180px]">
+                                    <span id="pv-mother_name" class="field-value"></span>
+                                </span>
+                                <span class="flex-shrink-0 mr-4">(رقم الباركود لصاحب الطلب):</span>
+                                <span class="field-line w-[100px]">
+                                    <span id="pv-barcode_no" class="field-value"></span>
+                                </span>
+                            </div>
+
+                            <!-- Row 3 -->
+                            <div class="flex items-center w-full">
+                                <span class="flex-shrink-0">(نوع الطلب):</span>
+                                <span class="field-line flex-grow">
+                                    <span id="pv-request_type" class="field-value"></span>
+                                </span>
+                            </div>
+
+                            <!-- Row 4 (Address & Signature) -->
+                            <div class="flex items-center w-full">
+                                <span class="flex-shrink-0">عنوان السكن:</span>
+                                <span class="field-line flex-grow min-w-[200px]">
+                                    <span id="pv-address" class="field-value"></span>
+                                </span>
+                                <span class="flex-shrink-0 mr-4">توقيع مقدم الطلب:</span>
+                                <span class="field-line w-[140px]">
+                                    <span id="pv-applicant_signature" class="field-value font-handwriting text-blue-800 text-sm"></span>
+                                </span>
+                            </div>
+
+                            <!-- Row 5 (Landmark & Mobile) -->
+                            <div class="flex items-center w-full">
+                                <span class="flex-shrink-0">أقرب نقطة دالة:</span>
+                                <span class="field-line flex-grow min-w-[120px]">
+                                    <span id="pv-nearest_landmark" class="field-value"></span>
+                                </span>
+                                <span class="flex-shrink-0 mr-4">رقم موبايل مقدم الطلب:</span>
+                                <span class="field-line flex-grow min-w-[120px]">
+                                    <span id="pv-applicant_mobile" class="field-value"></span>
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SECOND SECTION: INSPECTION & COMMITTEE -->
+                    <div class="mt-6">
+                        <h3 class="text-xs font-black bg-gray-100/80 border-r-4 border-black py-1 px-3 mb-4">ثانياً: لجنة التدقيق والكشف</h3>
+                        
+                        <!-- Checkboxes / Value Boxes Grid -->
+                        <div class="grid grid-cols-3 gap-x-4 gap-y-3 text-[11px] font-bold px-2">
+                            
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب من ذوي الشهداء</span>
+                                <div id="pv-is_martyr" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50">كلا</div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب من ذوي الجرحى</span>
+                                <div id="pv-is_wounded" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50">كلا</div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب من ذوي المعتقلين</span>
+                                <div id="pv-is_detainee" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50">كلا</div>
+                            </div>
+
+                            <div class="col-span-3 flex items-center w-full">
+                                <span class="flex-shrink-0">درجة قرابة صاحب الطلب من الشهيد:</span>
+                                <span class="field-line flex-grow">
+                                    <span id="pv-relationship_martyr" class="field-value"></span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب من حفظة القرآن</span>
+                                <div id="pv-is_quran" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50">كلا</div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب ملتزم بصلاة الجمعة</span>
+                                <div id="pv-is_friday_prayer" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>صاحب الطلب خريج وعاطل عن العمل</span>
+                                <div id="pv-is_unemployed" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب متفوق دراسياً</span>
+                                <div id="pv-is_high_achiever" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>عدد الوصولات</span>
+                                <div id="pv-receipts_count" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span>هل صاحب الطلب يسكن في بيت ملك</span>
+                                <div id="pv-owns_house" class="w-12 h-6 border border-black flex items-center justify-center font-bold text-xs bg-gray-50/50">كلا</div>
+                            </div>
+                        </div>
+
+                        <!-- Notes & Estimated Price Box -->
+                        <div class="mt-4 space-y-3 px-2 text-xs font-bold">
+                            <div class="flex items-start gap-2 w-full">
+                                <span class="flex-shrink-0 pt-1">تفاصيل أخرى استثنائية:</span>
+                                <div class="border border-black p-2 flex-grow min-h-[50px] relative bg-gray-50/10">
+                                    <div id="pv-other_details" class="field-value-block font-handwriting pr-1 text-sm leading-relaxed"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span>المبلغ التخميني:</span>
+                                <div class="border border-black w-[180px] h-[30px] flex items-center justify-center relative font-black bg-gray-50/20">
+                                    <span id="pv-estimated_amount" class="field-value-block font-handwriting"></span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM SIGNATURES SECTION -->
+                <div class="mt-auto pt-2">
+                    <div class="grid grid-cols-4 gap-4 text-center text-[10px] font-black leading-relaxed">
+                        
+                        <!-- Ally -->
+                        <div class="flex flex-col justify-between h-[85px] border-e border-black/5 pe-2 items-center">
+                            <div>عضو اللجنة<br>(اسم الحليف والتوقيع)</div>
+                            <div class="relative w-full flex-grow flex items-center justify-center mt-2">
+                                <div id="pv-member_ally" class="field-value-block font-handwriting text-blue-800 text-xs font-black z-10 pt-4">حكيم الشرشاب</div>
+                            </div>
+                        </div>
+
+                        <!-- Supporter -->
+                        <div class="flex flex-col justify-between h-[85px] border-e border-black/5 pe-2 items-center">
+                            <div>عضو اللجنة<br>(الاسم المساند والتوقيع)</div>
+                            <div class="relative w-full flex-grow flex items-center justify-center mt-2">
+                                <div id="pv-member_support" class="field-value-block font-handwriting text-blue-800 text-xs font-black z-10 pt-4">احسان حسين زاير</div>
+                            </div>
+                        </div>
+
+                        <!-- Admin -->
+                        <div class="flex flex-col justify-between h-[85px] border-e border-black/5 pe-2">
+                            <div>عضو اللجنة<br>( المسؤول الاداري )</div>
+                            <div class="relative w-full flex-grow flex items-center justify-center mt-2">
+                                <div id="pv-member_admin" class="field-value-block font-handwriting text-blue-800 text-xs font-black pt-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Chairman -->
+                        <div class="flex flex-col justify-between h-[85px]">
+                            <div>رئيس اللجنة<br>(مسؤول المحافظة)</div>
+                            <div class="relative w-full flex-grow flex items-center justify-center mt-2">
+                                <div id="pv-chairman" class="field-value-block font-handwriting text-blue-800 text-xs font-black pt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Under Signatures -->
+                    <div class="text-xs font-black text-right pr-6 mt-4 flex justify-end items-center gap-1">
+                        <span>التاريخ:</span>
+                        <span class="field-line w-[100px]">
+                            <span id="pv-committee_date" class="field-value"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- FOOTER ATTACHMENTS (المرفقات) -->
+                <div class="border-t-2 border-black/20 pt-3 mt-4 text-[9px] font-bold text-gray-700 leading-normal">
+                    <span class="font-black text-black">المرفقات:</span>
+                    <ul class="list-disc list-inside space-y-0.5 mt-1 pr-2">
+                        <li>المستمسكات الثبوتية للمستفيد مع جميع الأوليات التي تثبت حاجته (حسب التعليمات الخاصة بالطلبات تسلسل رقم (4) و (5)).</li>
+                        <li>نموذج الكشف الميداني نموذج رقم (2).</li>
+                        <li>التعهد الأخلاقي نموذج رقم (3).</li>
+                        <li>وصل استلام المبلغ بعد التنفيذ نموذج رقم (4).</li>
+                    </ul>
+                </div>
+            </div>
+                
+                <!-- Form 2 (Official Letter) Preview Container -->
+                <div id="pv-content-letter" class="flex flex-col justify-start h-full w-full hidden" style="position: relative;">
+                    <!-- TOP HEADER SECTION -->
+                    <div class="relative pb-2 min-h-[110px] flex flex-col items-center justify-center">
+                        
+                        <!-- Left Date Block -->
+                        <div class="absolute left-0 top-8 text-right text-[10px] font-black leading-relaxed">
+                            <div class="flex items-center gap-1 justify-end">
+                                <span>التاريخ:</span>
+                                <span class="field-line w-[80px] text-center inline-block">
+                                    <span id="pv-letter_hijri_date" class="field-value"></span>
+                                </span>
+                                <span>هـ</span>
+                            </div>
+                            <div class="flex items-center gap-1 justify-end mt-1">
+                                <span>الموافق:</span>
+                                <span class="field-line w-[80px] text-center inline-block">
+                                    <span id="pv-letter_gregorian_date" class="field-value"></span>
+                                </span>
+                                <span>م</span>
+                            </div>
+                        </div>
+
+                        <!-- Centered Logo -->
+                        <img src="./assets/letter_logo.png" alt="Official Logo" class="h-[110px] object-contain" style="mix-blend-mode: multiply;">
+                    </div>
+
+                    <!-- Orange/Amber thin horizontal line -->
+                    <div class="border-b-2 border-amber-600/70 w-full my-3"></div>
+
+                    <!-- Recipient & Subject Details -->
+                    <div class="mt-6 font-black text-xs" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 100%;">
+                            <span class="text-black text-[13px] whitespace-nowrap">إلى /</span>
+                            <span class="mr-2" style="width: 420px; display: inline-flex; position: relative; min-height: 22px;">
+                                <span id="pv-letter_recipient" class="field-value text-[13px] font-black" style="position: absolute; bottom: -1px; right: 0; left: 0; width: 100%; text-align: center;"></span>
+                            </span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 8px;">
+                            <span class="text-black text-[13px] whitespace-nowrap">م /</span>
+                            <span class="mr-2" style="width: 420px; display: inline-flex; position: relative; min-height: 22px;">
+                                <span id="pv-letter_subject" class="field-value text-[13px] font-black" style="position: absolute; bottom: -1px; right: 0; left: 0; width: 100%; text-align: center;"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Greeting -->
+                    <div class="mt-6 text-sm font-black text-right text-black">
+                        تحية طيبة ....
+                    </div>
+
+                    <!-- Letter Body Container -->
+                    <div class="mt-4 text-xs leading-relaxed font-black">
+                        <div id="pv-letter_body" class="field-value-block font-handwriting pr-2 text-sm leading-relaxed min-h-[80px]"></div>
+                    </div>
+
+                    <!-- Closing Sign-off -->
+                    <div class="mt-4 text-center text-[13px] font-black text-black" style="padding-bottom: 130px;">
+                        تفضلكم بالاطلاع ... مع الشكر والتقدير
+                    </div>
+
+                    <!-- CC List & Bottom Signature Block (pinned to bottom) -->
+                    <div class="grid grid-cols-2 gap-4 items-end" style="position: absolute; bottom: 8px; left: 0; right: 0; padding: 0 8px;">
+                        
+                        <!-- Right column in RTL: CC List -->
+                        <div class="text-[10px] font-black text-black leading-normal flex flex-col justify-start">
+                            <span class="underline">نسخه منه الى:</span>
+                            <div id="pv-letter_cc" class="field-value-block font-handwriting pr-2 mt-1 text-[10px] whitespace-pre-line leading-relaxed"></div>
+                        </div>
+
+                        <!-- Left column in RTL: Signature Block -->
+                        <div class="flex flex-col items-center justify-end text-center text-[11px] font-black leading-relaxed pl-4" style="margin-bottom: 30px;">
+                            <div id="pv-letter_signer_title" class="text-black font-black">المساند</div>
+                            <div class="relative w-full flex items-center justify-center min-h-[50px] mt-1">
+                                <div id="pv-letter_signer_name" class="field-value-block font-handwriting text-blue-800 text-xs font-black">احسان حسين زاير</div>
+                            </div>
+                            <div id="pv-letter_signer_dept" class="text-gray-800 text-[10px]">(دائرة الرصافة الثامنة عشر)</div>
+                            <div class="flex items-center justify-center gap-1 mt-1">
+                                <span class="field-line w-[80px] text-center">
+                                    <span id="pv-letter_signer_date" class="field-value text-[10px]"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Main JavaScript Link -->
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
